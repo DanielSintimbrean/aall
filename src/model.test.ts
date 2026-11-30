@@ -13,8 +13,13 @@ import {
   windowsLabel,
 } from "./model";
 describe("phone configuration", () => {
-  it("starts every routine disabled", () =>
-    expect(defaults.routines.every((r) => !r.enabled)).toBe(true));
+  it("enables the scheduled routines and leaves focus off", () =>
+    expect(defaults.routines.filter((r) => r.enabled).map((r) => r.id)).toEqual([
+      "access",
+      "bedtime",
+      "grayscale",
+      "nightLight",
+    ]));
   it("validates dates and times without normalization", () => {
     expect(parseDate("2026-02-30")).toBeNull();
     expect(validTime("24:00")).toBe(false);

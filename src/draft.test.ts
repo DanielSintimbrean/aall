@@ -38,18 +38,19 @@ describe("draft edits", () => {
   });
   it("copies the routine, so edits leave the saved one alone", () => {
     const draft = begin("access");
+    const savedDays = [...draft.routine.windows[0].days];
     expect(draft.minutes).toBe("50");
     draft.routine.windows[0].days.pop();
-    expect(defaults.routines[0].windows[0].days).toHaveLength(7);
+    expect(begin("access").routine.windows[0].days).toEqual(savedDays);
   });
   it("changes only the targeted window", () => {
+    const original = begin("access").routine.windows;
     const { windows } = apply("access", {
       type: "setWindowTime",
       index: 1,
       time: { end: "21:00" },
     }).routine;
-    expect(windows[0]).toEqual({ ...defaults.routines[0].windows[0] });
-    expect(windows[1]).toMatchObject({ start: "19:00", end: "21:00" });
+    expect(windows).toEqual([original[0], { ...original[1], end: "21:00" }, ...original.slice(2)]);
   });
   it("keeps weekdays in order when one is toggled back on", () => {
     const off = apply("grayscale", { type: "toggleWindowDay", index: 0, day: 2 });
@@ -58,10 +59,11 @@ describe("draft edits", () => {
     expect(on.routine.windows[0].days).toEqual([1, 2, 3, 4, 5]);
   });
   it("adds weekday working hours and removes by position", () => {
+    const original = begin("access").routine.windows;
     const added = apply("access", { type: "addWindow" }).routine.windows;
-    expect(added[2]).toEqual({ start: "09:00", end: "17:00", days: [1, 2, 3, 4, 5] });
+    expect(added).toEqual([...original, { start: "09:00", end: "17:00", days: [1, 2, 3, 4, 5] }]);
     const removed = apply("access", { type: "removeWindow", index: 0 }).routine.windows;
-    expect(removed.map((w) => w.start)).toEqual(["19:00"]);
+    expect(removed).toEqual(original.slice(1));
   });
   it("toggles apps", () => {
     const { apps } = apply("focus", {
@@ -110,7 +112,7 @@ describe("draft validation and saves", () => {
   });
   it("offers both saves for a valid edit", () => {
     const check = checkDraft(
-      apply("access", { type: "setEnabled", enabled: true }),
+      apply("access", { type: "setWindowTime", index: 0, time: { end: "13:30" } }),
       begin("access"),
       false,
     );
@@ -124,7 +126,7 @@ describe("draft validation and saves", () => {
     expect(check.canSaveWeekly).toBe(true);
   });
   it("blocks saving a window with no days", () => {
-    const edits = [1, 2, 3, 4, 5, 6, 7].map((day): DraftEdit => ({
+    const edits = begin("access").routine.windows[0].days.map((day): DraftEdit => ({
       type: "toggleWindowDay",
       index: 0,
       day,

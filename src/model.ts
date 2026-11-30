@@ -95,17 +95,8 @@ export const editors: Record<RoutineId, Editor> = {
   },
 };
 const all = [1, 2, 3, 4, 5, 6, 7];
-const social = [
-  "com.instagram.android",
-  "com.zhiliaoapp.musically",
-  "com.ss.android.ugc.trill",
-  "com.google.android.youtube",
-  "org.schabi.newpipe",
-  "com.twitter.android",
-  "com.reddit.frontpage",
-  "com.facebook.katana",
-  "com.instagram.barcelona",
-];
+const weekdaysOnly = [1, 2, 3, 4, 5];
+const focusApps = ["org.schabi.newpipe", "com.facebook.katana"];
 /** Native names each routine, so the defaults carry no title. */
 export const defaults: Omit<Config, "routines"> & { routines: Omit<Routine, "title">[] } = {
   version: 1,
@@ -113,19 +104,31 @@ export const defaults: Omit<Config, "routines"> & { routines: Omit<Routine, "tit
   colorApps: [
     "com.google.android.GoogleCamera",
     "app.grapheneos.camera",
-    "com.sec.android.app.camera",
     "com.google.android.apps.photos",
     "com.google.android.apps.maps",
   ],
   routines: [
     {
       id: "access",
-      enabled: false,
+      enabled: true,
       windows: [
-        { start: "12:30", end: "13:15", days: all },
-        { start: "19:00", end: "20:00", days: all },
+        { start: "12:30", end: "13:15", days: weekdaysOnly },
+        { start: "18:00", end: "20:00", days: weekdaysOnly },
+        { start: "11:00", end: "21:00", days: [6, 7] },
       ],
-      apps: social,
+      apps: [
+        ...focusApps,
+        "org.mozilla.firefox",
+        "com.linkedin.android",
+        "tv.twitch.android.app",
+        "com.riotgames.league.wildrift",
+        "com.wallapop",
+        "de.autodoc.gmbh",
+        "com.alibaba.aliexpresshd",
+        "com.amazon.mShop.android.shopping",
+        "com.decathlon.app",
+        "com.thehutgroup.ecommerce.myprotein",
+      ],
       earlyStart: "20:00",
       rampMinutes: 90,
       finalIntensity: 50,
@@ -134,22 +137,24 @@ export const defaults: Omit<Config, "routines"> & { routines: Omit<Routine, "tit
       id: "focus",
       enabled: false,
       windows: [],
-      apps: social,
+      apps: focusApps,
       earlyStart: "20:00",
       rampMinutes: 90,
       finalIntensity: 50,
     },
     {
       id: "bedtime",
-      enabled: false,
+      enabled: true,
       windows: [{ start: "22:30", end: "07:00", days: all }],
       apps: [
         "com.android.deskclock",
-        "com.google.android.deskclock",
-        "com.sec.android.app.clockpackage",
         "com.whatsapp",
         "com.spotify.music",
         "com.google.android.apps.maps",
+        "com.android.messaging",
+        "com.google.android.apps.messaging",
+        "com.google.android.GoogleCamera",
+        "app.grapheneos.camera",
       ],
       earlyStart: "20:00",
       rampMinutes: 90,
@@ -157,10 +162,10 @@ export const defaults: Omit<Config, "routines"> & { routines: Omit<Routine, "tit
     },
     {
       id: "grayscale",
-      enabled: false,
+      enabled: true,
       windows: [
-        { start: "09:00", end: "13:00", days: [1, 2, 3, 4, 5] },
-        { start: "14:00", end: "18:00", days: [1, 2, 3, 4, 5] },
+        { start: "09:00", end: "13:00", days: weekdaysOnly },
+        { start: "14:00", end: "18:00", days: weekdaysOnly },
         { start: "21:00", end: "07:00", days: all },
       ],
       apps: [],
@@ -170,12 +175,12 @@ export const defaults: Omit<Config, "routines"> & { routines: Omit<Routine, "tit
     },
     {
       id: "nightLight",
-      enabled: false,
-      windows: [{ start: "21:00", end: "07:00", days: all }],
+      enabled: true,
+      windows: [{ start: "22:00", end: "07:00", days: all }],
       apps: [],
       earlyStart: "20:00",
       rampMinutes: 90,
-      finalIntensity: 50,
+      finalIntensity: 80,
     },
   ],
 };

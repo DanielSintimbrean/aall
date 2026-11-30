@@ -20,7 +20,7 @@ Every branch gets its own emulator, `aall-<branch>`, created by [`scripts/emulat
    The default build is arm64 only and crashes at launch on the emulator with a SoLoader error. Without `AALL_VERSION_CODE` the version code is 1 and Android refuses the install over a newer build.
 5. `scripts/emulator.sh setup` grants what Phone setup asks for: accessibility, DND, exact alarms, notifications and `WRITE_SECURE_SETTINGS`. Skip it when Phone setup itself is under test.
 
-The AVD starts fresh: Android defaults, all routines off. Reuse it for every check on the branch.
+The AVD starts fresh with Android defaults. On first launch, aall seeds its routine configuration. Reuse the AVD for every check on the branch.
 
 ## Driving the UI
 
