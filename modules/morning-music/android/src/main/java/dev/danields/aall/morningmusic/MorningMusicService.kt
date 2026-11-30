@@ -260,6 +260,8 @@ class MorningMusicService : Service() {
       }
 
     /** Starts the service while the window waits for an unlock and sets the alarm for the next edge. */
+    // Holds the same lock as update, so the last sync schedules from the newest state.
+    @Synchronized
     fun sync(context: Context) {
       val now = System.currentTimeMillis()
       val zone = ZoneId.systemDefault()

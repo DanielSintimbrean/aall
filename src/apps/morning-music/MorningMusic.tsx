@@ -53,6 +53,7 @@ export function MorningMusic() {
         <Switch
           accessibilityLabel="Sonar por la mañana"
           value={settings.on}
+          disabled={!valid}
           onValueChange={(on) => change({ ...settings, on })}
           trackColor={{ true: colors.accent }}
         />
