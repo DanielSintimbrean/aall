@@ -75,11 +75,14 @@ class ChecklistService : Service() {
   }
 
   private fun show(due: Due) {
-    val key = "${due.checklist.id}|${due.run.until}"
+    val key = "${due.checklist.id}|${due.run.until}|${due.checklist.items}"
     if (overlay != null && key == overlayKey) return
     hide()
     val view = ChecklistScreen(this, due, onToggle = { item ->
-      update(this) { it.toggled(due.checklist.id, item) }
+      val run = update(this) { it.toggled(due.checklist.id, item) }.runs
+        .first { it.id == due.run.id && it.until == due.run.until }
+      getSystemService(NotificationManager::class.java)
+        .notify(ID, build(this, Due(due.checklist, run)))
     }, onFinish = {
       hide()
       refresh()

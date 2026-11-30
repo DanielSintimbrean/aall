@@ -138,12 +138,12 @@ data class State(val checklists: List<Checklist>, val runs: List<Run>) {
     }
   }
 
-  /** The next window start or end after [now], or null without checklists. */
+  /** The next window start or end, or run end, after [now]; null without either. */
   fun nextChange(now: Long, zone: ZoneId): Long? {
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     return checklists.flatMap { c ->
       (-1L..7L).map(today::plusDays).filter { it.dayOfWeek.value in c.days }
         .flatMap { c.interval(it, zone).toList() }
-    }.filter { it > now }.minOrNull()
+    }.plus(runs.map { it.until }).filter { it > now }.minOrNull()
   }
 }

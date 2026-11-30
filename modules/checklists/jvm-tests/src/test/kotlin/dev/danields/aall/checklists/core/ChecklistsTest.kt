@@ -104,6 +104,9 @@ class ChecklistsTest {
     assertEquals(at("2026-12-01T00:00"), s.nextChange(at("2026-11-30T22:00"), zone))
     assertEquals(at("2026-12-06T22:00"), s.nextChange(at("2026-12-05T08:00"), zone))
     assertNull(State(emptyList(), emptyList()).nextChange(at("2026-11-30T07:00"), zone))
+    val shortened = State(listOf(morning), emptyList()).unlocked(at("2026-11-30T07:00"), zone)
+      .let { it.copy(checklists = listOf(morning.copy(end = LocalTime.of(10, 0)))) }
+    assertEquals(at("2026-11-30T12:00"), shortened.nextChange(at("2026-11-30T11:00"), zone))
   }
 
   @Test fun storedStateRoundTrips() {
