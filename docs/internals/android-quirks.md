@@ -52,4 +52,5 @@ The JVM tests cover the rule boundaries. These need real elapsed time, a change 
 - Keyboard popups with the phone's own keyboard, and the lock screen with a PIN.
 - A picture-in-picture window during a block.
 - An Obtainium update.
+- Música de mañana: playback over a real Bluetooth headset or speaker, and the song stopping when it disconnects.
 - Checklists: `ACTION_USER_PRESENT` with no screen lock, the overlay stepping aside during a real call, and the window-start alarm and service start under Doze.

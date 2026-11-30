@@ -15,6 +15,7 @@ run = "pnpm typecheck && pnpm check && pnpm test && mise run test:kotlin"
 run = [
   "gradle -p modules/aall-automation/jvm-tests test --console=plain -q",
   "gradle -p modules/checklists/jvm-tests test --console=plain -q",
+  "gradle -p modules/morning-music/jvm-tests test --console=plain -q",
 ]
 [tasks.android]
 run = "pnpm android"
