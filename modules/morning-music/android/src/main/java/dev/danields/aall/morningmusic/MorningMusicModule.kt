@@ -80,6 +80,7 @@ class MorningMusicModule : Module() {
   }
 
   /** Copies the song into aall, so it still plays after the original moves or its grant expires. */
+  @Synchronized
   private fun keep(uri: Uri) {
     val resolver = context.contentResolver
     val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
