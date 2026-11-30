@@ -55,12 +55,15 @@ class MorningMusicModule : Module() {
         promise.resolve(false)
         return@OnActivityResult
       }
-      try {
-        keep(uri)
-        promise.resolve(true)
-      } catch (ex: Exception) {
-        promise.reject("ERR_PICK", "Couldn't copy the song", ex)
-      }
+      // A cloud provider may download the file while it's read.
+      Thread {
+        try {
+          keep(uri)
+          promise.resolve(true)
+        } catch (ex: Exception) {
+          promise.reject("ERR_PICK", "Couldn't copy the song", ex)
+        }
+      }.start()
     }
     Function("openSettings") { kind: String ->
       val intent = when (kind) {
