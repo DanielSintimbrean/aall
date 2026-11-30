@@ -16,6 +16,8 @@ The first app, Movent, shows the next 2 hours of buses at Cascada de les Moles (
 
 Checklists covers the screen on the first unlock inside a window, such as weekday mornings or Sunday to Thursday nights, and stays until every item is ticked or the window ends. Each checklist has a name, one window with weekdays, and its items. An overnight window belongs to its starting weekday. A foreground service runs only while a window is open, catches the unlock and draws the checklist as an overlay, which needs Android's "display over other apps" permission. The checklist steps aside while a call rings or runs. Pauses and days off don't skip it, because apps don't depend on routines. Its rules are Kotlin in `modules/checklists/.../core/`, since the unlock can't wait for JS to start.
 
+Música de mañana plays a song the user picked on the first unlock inside the morning window, once a day, and only when a Bluetooth audio output (A2DP or LE Audio) is connected. An unlock without one doesn't use up the day, so a later unlock with headphones on still plays. The picked MP3 is copied into aall, so it plays after the original moves. The song takes audio focus and stops when another app takes it, when the Bluetooth output drops, or from "Parar". While it plays, its notification is a media player with pause, a seek bar and "Parar". Like Checklists, a foreground service runs only while the window waits for its unlock or the song plays, started by an exact alarm at each window edge.
+
 ## Agreed behavior
 
 - Each routine has its own blocked-app list; bedtime instead has an allowed-app list.

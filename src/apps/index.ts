@@ -1,11 +1,12 @@
 import type { ComponentType } from "react";
 import type { IconName } from "../ui";
 import { Checklists } from "./checklists/Checklists";
+import { MorningMusic } from "./morning-music/MorningMusic";
 import { Movent } from "./movent/Movent";
 import { tick } from "./movent/tick";
 
 export const apps: {
-  route: "Movent" | "Checklists";
+  route: "Movent" | "Checklists" | "MorningMusic";
   title: string;
   subtitle: string;
   icon: IconName;
@@ -27,5 +28,12 @@ export const apps: {
     subtitle: "Al desbloquear por la mañana y por la noche",
     icon: "checkbox-marked-outline",
     screen: Checklists,
+  },
+  {
+    route: "MorningMusic",
+    title: "Música de mañana",
+    subtitle: "Al desbloquear con audio Bluetooth",
+    icon: "music-note",
+    screen: MorningMusic,
   },
 ];
