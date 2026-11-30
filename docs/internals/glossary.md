@@ -16,4 +16,5 @@
 - **Snapshot**: the read-only view the UI polls. Reading it never changes phone state.
 - **App**: a small tool for one personal need, built into aall and listed under Aplicaciones on Today. `src/apps/index.ts` lists them.
 - **Movent**: the app that shows upcoming buses at Cascada de les Moles (stop 126) in a notification.
+- **Checklists**: the app that shows a checklist over the screen on the first unlock inside its window until every item is ticked. A **run** is one window's checklist, started by that unlock.
 - **Board**: the departures Movent shows for the next 2 hours. `board.ts` fetches and labels them, and `notice.ts` turns them into the notification.

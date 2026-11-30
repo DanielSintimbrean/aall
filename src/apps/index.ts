@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
 import type { IconName } from "../ui";
+import { Checklists } from "./checklists/Checklists";
 import { Movent } from "./movent/Movent";
 import { tick } from "./movent/tick";
 
 export const apps: {
-  route: "Movent";
+  route: "Movent" | "Checklists";
   title: string;
   subtitle: string;
   icon: IconName;
@@ -19,5 +20,12 @@ export const apps: {
     icon: "bus-clock",
     screen: Movent,
     task: { name: "MoventTick", run: tick },
+  },
+  {
+    route: "Checklists",
+    title: "Checklists",
+    subtitle: "Al desbloquear por la mañana y por la noche",
+    icon: "checkbox-marked-outline",
+    screen: Checklists,
   },
 ];

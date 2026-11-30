@@ -8,5 +8,6 @@ export type Routes = {
   DaysOff: undefined;
   Setup: undefined;
   Movent: undefined;
+  Checklists: undefined;
 };
 export type ScreenProps<Name extends keyof Routes> = NativeStackScreenProps<Routes, Name>;

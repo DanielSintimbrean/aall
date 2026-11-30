@@ -14,6 +14,8 @@ Apps are small tools for one personal need, written directly in this codebase. E
 
 The first app, Movent, shows the next 2 hours of buses at Cascada de les Moles (stop 126). Turned on, a foreground service keeps a silent notification with the next bus and those after it, refreshing every minute while the screen is on and resuming after a reboot. Each time is marked GPS when Mou-te gives an updated time, Localizado when the bus has a position but no updated time, and Sin confirmar when it is under 30 minutes away with neither. The data comes from the undocumented gateway behind Mou-te's web app, which may change without notice.
 
+Checklists covers the screen on the first unlock inside a window, such as weekday mornings or Sunday to Thursday nights, and stays until every item is ticked or the window ends. Each checklist has a name, one window with weekdays, and its items. An overnight window belongs to its starting weekday. A foreground service runs only while a window is open, catches the unlock and draws the checklist as an overlay, which needs Android's "display over other apps" permission. The checklist steps aside while a call rings or runs. Pauses and days off don't skip it, because apps don't depend on routines. Its rules are Kotlin in `modules/checklists/.../core/`, since the unlock can't wait for JS to start.
+
 ## Agreed behavior
 
 - Each routine has its own blocked-app list; bedtime instead has an allowed-app list.
